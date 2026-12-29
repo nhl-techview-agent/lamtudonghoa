@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lâm Tự Động Hóa — Bộ Toolkit AI Thực Chiến Cho Dân Kỹ Thuật</title>
+  <meta name="description" content="Nhận miễn phí 5 Prompt AI đọc nhanh Datasheet & mở khóa trọn bộ 60+ Prompt + 6 Kỹ thuật AI miễn phí dành riêng cho kỹ sư Cơ khí, Điện, Điện tử và Tự động hóa." />
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-card: #0f172a;
+      --bg-card-2: #162033;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.10), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 32px 32px, 32px 32px;
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Hero Profile */
+    .profile-card {
+      text-align: center;
+      padding: 28px 20px 26px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, #0ea5e9, #1d4ed8 60%, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+    }
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .profile-card h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.4px;
+    }
+    .profile-card .bio {
+      margin: 0 auto 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 500px;
+    }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .trust-pills span {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .hero-actions { grid-template-columns: 1fr; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.32);
+    }
+    .btn-amber:hover { filter: brightness(1.08); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover { background: rgba(56, 189, 248, 0.1); }
+    .btn-full { width: 100%; }
+
+    /* Section */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 22px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tag-free { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .tag-pro { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .tag-gear { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Accordion Prompts */
+    .prompt-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-card-2);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .prompt-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      padding: 14px 16px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .prompt-trigger-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      display: block;
+    }
+    .prompt-trigger-sub {
+      font-size: 12px;
+      color: var(--cyan);
+      margin-top: 2px;
+      display: block;
+    }
+    .chevron {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .prompt-item.open .chevron { transform: rotate(180deg); color: var(--cyan); }
+    .prompt-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .prompt-item.open .prompt-body { display: block; }
+    .prompt-code {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #070d19;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      font-family: 'Consolas', 'Cascadia Code', monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-mini {
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .copy-mini.copied { background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: #10b981; }
+
+    /* Highlight Offer Section */
+    .offer-section {
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(18, 28, 49, 0.98));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    @media (max-width: 540px) {
+      .tech-grid { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .mini-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .mini-card span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .module-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 9px;
+    }
+    .module-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .price-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .price-old {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .price-now {
+      font-size: 34px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.15;
+      margin: 4px 0 6px;
+    }
+    .price-note {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Affiliate Gear Cards */
+    .gear-list { display: grid; gap: 12px; }
+    .gear-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 480px) {
+      .gear-card { flex-direction: column; align-items: stretch; }
+    }
+    .gear-info h3 { margin: 0 0 4px; font-size: 15px; }
+    .gear-info p { margin: 0; font-size: 13px; color: var(--muted); }
+    .gear-btn {
+      white-space: nowrap;
+      padding: 10px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-q { font-weight: 700; font-size: 14.5px; margin: 0 0 4px; color: #f8fafc; }
+    .faq-a { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Modal Checkout */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px 20px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 19px; padding-right: 32px; }
+    .modal-sub { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .qr-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .qr-card-head {
+      background: linear-gradient(135deg, #005b34, #007d46);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .qr-card-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .qr-card-body {
+      padding: 14px 16px 12px;
+      text-align: center;
+    }
+    .qr-card-body img {
+      width: 210px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+    }
+    .qr-card-foot {
+      border-top: 1px dashed #cbd5e1;
+      padding: 10px 14px 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .qr-card-name {
+      font-weight: 800;
+      font-size: 14px;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+    }
+    .qr-card-acct {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .qr-save-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .qr-save-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .step-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .step-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .btn-zalo {
+      background: linear-gradient(135deg, #0068ff, #0052cc);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 104, 255, 0.35);
+    }
+    .btn-zalo:hover { filter: brightness(1.08); }
+    .zalo-qr-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .zalo-qr-box img {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .zalo-qr-text strong {
+      display: block;
+      font-size: 13.5px;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+    .zalo-qr-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(0, 104, 255, 0.12), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .contact-card img {
+      width: 108px;
+      height: 108px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 480px) {
+      .contact-card { flex-direction: column; text-align: center; }
+    }
+    .bank-rows {
+      background: #070d19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-row span:first-child { color: var(--muted); }
+    .bank-row strong { color: #f8fafc; }
+    .inline-copy {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding-top: 8px;
+    }
+    footer p { margin: 5px 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO / BIO -->
+    <header class="profile-card">
+      <div class="avatar">L</div>
+      <a class="handle-pill" id="tiktokLink" href="https://www.tiktok.com/@lamtudonghoa" target="_blank" rel="noopener">
+        TikTok @lamtudonghoa
+      </a>
+      <h1>Lâm Tự Động Hóa</h1>
+      <p class="bio">
+        Kỹ sư Cơ điện tử Bách Khoa • Chia sẻ Tự động hóa &amp; Ứng dụng AI miễn phí giúp sinh viên và kỹ sư làm việc nhanh gấp 5 lần.
+      </p>
+      <div class="trust-pills">
+        <span>100% AI Miễn Phí</span>
+        <span>60+ Prompt Thực Chiến</span>
+        <span>TIA Portal • Mitsubishi • AutoCAD • SolidWorks</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#qua-tang-free" class="btn btn-outline">Nhận 5 Prompt Miễn Phí</a>
+        <a href="#bo-toolkit-full" class="btn btn-amber">Mở Khóa Bộ Full 99k</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: FREE LEAD MAGNET -->
+    <section id="qua-tang-free" class="section">
+      <span class="section-tag tag-free">Quà Tặng Miễn Phí 100%</span>
+      <h2>5 Prompt AI Kỹ Thuật Dùng Ngay Hôm Nay</h2>
+      <p class="section-desc">
+        Bấm vào từng mục bên dưới để mở câu lệnh, bấm <strong>Copy</strong> và dán thẳng vào ChatGPT Free, Gemini Free hoặc NotebookLM Free để trải nghiệm ngay.
+      </p>
+      <div id="freePromptsContainer"></div>
+    </section>
+
+    <!-- SECTION 2: MAIN PAID OFFER -->
+    <section id="bo-toolkit-full" class="section offer-section">
+      <span class="section-tag tag-pro">Sản Phẩm Chủ Lực • Phiên Bản 1.0</span>
+      <h2>Bộ Toolkit AI Thực Chiến Cho Kỹ Sư Cơ Khí – Điện – Tự Động Hóa</h2>
+      <p class="section-desc">
+        Không cần mua ChatGPT Plus 500k/tháng. Toàn bộ quy trình và 60+ câu lệnh trong bộ này được thiết kế để chạy mượt trên <strong>tài khoản AI miễn phí</strong> (ChatGPT, Gemini, NotebookLM, Claude).
+      </p>
+
+      <div class="tech-grid">
+        <div class="mini-card">
+          <strong>1. NotebookLM Không Bịa Số</strong>
+          <span>Nạp manual 300–500 trang, hỏi thông số &amp; chân đấu có trích dẫn đúng số trang gốc.</span>
+        </div>
+        <div class="mini-card">
+          <strong>2. Mắt Thần Đọc Tem &amp; Mạch</strong>
+          <span>Chụp ảnh tem động cơ tiếng Nhật/Anh hoặc sơ đồ vỏ cảm biến để đọc cách đấu trong 30 giây.</span>
+        </div>
+        <div class="mini-card">
+          <strong>3. Tự Tạo Mini-App Offline</strong>
+          <span>1 câu lệnh trên Claude/Gemini Free tạo ngay phần mềm tính dây dẫn, xi lanh dùng không cần mạng.</span>
+        </div>
+        <div class="mini-card">
+          <strong>4. Kiểm Tra Chéo 2 Con AI</strong>
+          <span>Quy trình kỹ sư phản biện giúp bắt lỗi đơn vị, tránh sai sót an toàn trước khi áp dụng thật.</span>
+        </div>
+      </div>
+
+      <ul class="module-list">
+        <li><span class="check-badge">✓</span><div><strong>Module 1 (10 Prompt):</strong> Đọc nhanh Datasheet Siemens / Biến tần Mitsubishi, giải mã Part Number, so sánh mã thay thế &amp; trích xuất thanh ghi Modbus RTU.</div></li>
+        <li><span class="check-badge">✓</span><div><strong>Module 2 (10 Prompt):</strong> Viết Báo cáo khảo sát, phân tích sự cố 5-Whys, Thuyết minh Kaizen, SOP vận hành &amp; Email hãng tiếng Anh.</div></li>
+        <li><span class="check-badge">✓</span><div><strong>Module 3 (10 Prompt):</strong> Excel &amp; VBA gộp bảng BOM tủ điện, chuẩn hóa mã vật tư, tính chọn CB/dây sơ bộ &amp; tạo Mini-App tính toán offline.</div></li>
+        <li><span class="check-badge">✓</span><div><strong>Module 4 (10 Prompt):</strong> Lập I/O List &amp; code SCL trên TIA Portal (Siemens), AutoLISP tự động hóa AutoCAD, Macro VBA SolidWorks, Scaling 4-20mA &amp; vẽ sơ đồ Mermaid 10 giây.</div></li>
+        <li><span class="check-badge">✓</span><div><strong>Module 5 (12 Prompt):</strong> Tra mã lỗi biến tần Mitsubishi/PLC, chọn cảm biến/truyền động, chống nhiễu EMI, Checklist đóng điện an toàn &amp; Phản biện thiết kế.</div></li>
+        <li><span class="check-badge">✓</span><div><strong>Module 6 (8 Prompt):</strong> Lộ trình tự học TIA Portal / SolidWorks / AutoCAD 14 ngày, tối ưu CV theo JD, giả lập phỏng vấn kỹ thuật &amp; bảo vệ đồ án.</div></li>
+        <li><span class="check-badge">✓</span><div><strong>Quà tặng đặc quyền:</strong> Tham gia <strong>Nhóm Zalo Hỗ Trợ &amp; Cập Nhật Prompt Mới Miễn Phí</strong> cùng anh em kỹ sư.</div></li>
+      </ul>
+
+      <div class="price-box">
+        <div class="price-old">Giá niêm yết: 199.000đ</div>
+        <div class="price-now" id="displayPrice">99.000đ</div>
+        <p class="price-note">Chỉ bằng 2 ly cà phê • Nhận ngay file PDF chuẩn in + Bản copy nhanh + Vào nhóm Zalo hỗ trợ cập nhật trọn đời</p>
+      </div>
+
+      <button class="btn btn-amber btn-full" onclick="openCheckoutModal()">
+        Nhận Bộ Toolkit Full Ngay (99.000đ)
+      </button>
+    </section>
+
+    <!-- SECTION 3: AFFILIATE GEAR -->
+    <section id="do-nghe" class="section">
+      <span class="section-tag tag-gear">Đồ Nghề Kỹ Thuật Đang Dùng</span>
+      <h2>Thiết Bị Đo &amp; Phụ Kiện Kỹ Sư Gợi Ý</h2>
+      <p class="section-desc">
+        Những món đồ nghề cá nhân mình trực tiếp dùng trong các video đo kiểm &amp; học tập trên kênh `@lamtudonghoa`.
+      </p>
+      <div class="gear-list" id="gearListContainer"></div>
+    </section>
+
+    <!-- SECTION 4: FAQ -->
+    <section class="section">
+      <h2>Câu Hỏi Thường Gặp</h2>
+      <div class="faq-item">
+        <p class="faq-q">1. Tôi không mua tài khoản ChatGPT Plus hay Gemini trả phí có dùng được không?</p>
+        <p class="faq-a">Hoàn toàn được! Bộ Toolkit được thiết kế 100% xoay quanh các bản miễn phí của ChatGPT, Gemini, NotebookLM và Claude để sinh viên và kỹ sư mới không tốn thêm chi phí duy trì hàng tháng.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">2. Sinh viên kỹ thuật chưa đi làm có nên mua không?</p>
+        <p class="faq-a">Rất nên dùng sớm để đọc datasheet làm đồ án, viết code/sơ đồ nhanh gấp nhiều lần, đồng thời có sẵn Module 6 giúp tối ưu CV, luyện phỏng vấn kỹ thuật và chuẩn bị câu hỏi phản biện bảo vệ đồ án.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">3. Chuyển khoản xong tôi nhận tài liệu bằng cách nào?</p>
+        <p class="faq-a">Sau khi chuyển khoản theo mã QR, bạn gửi ảnh chụp màn hình vào <strong>Zalo cá nhân của mình</strong> (để bảo mật thông tin). Mình sẽ gửi ngay trọn bộ file PDF + bản bấm Copy nhanh + link mời vào <strong>Nhóm Zalo hỗ trợ &amp; cập nhật miễn phí</strong> trong 1–5 phút.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">4. Có cần lưu ý gì về an toàn kỹ thuật khi dùng AI không?</p>
+        <p class="faq-a">Có — tài liệu luôn nhấn mạnh nguyên tắc kỹ sư: AI giúp tăng tốc tra cứu &amp; chuẩn bị, nhưng mọi thông số đóng điện, bảo vệ quá tải và cài đặt máy thật bắt buộc phải đối chiếu datasheet gốc trước khi chạy.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DIRECT ZALO CONTACT -->
+    <section class="section contact-card">
+      <div>
+        <span class="section-tag tag-gear">Hỗ Trợ Trực Tiếp</span>
+        <h2 style="margin-bottom:6px;">Cần Hỏi Thêm Trước Khi Mua?</h2>
+        <p class="section-desc" style="margin-bottom:14px;">
+          Nhắn trực tiếp Zalo cá nhân của mình để hỏi về nội dung Bộ Toolkit hoặc gửi ảnh biên lai mở khóa file nhanh trong 1–5 phút.
+        </p>
+        <a id="zaloDirectBtn" href="https://zaloapp.com/qr/p/1awxp42ylur41" target="_blank" rel="noopener" class="btn btn-zalo" style="padding:11px 18px;font-size:13.5px;">
+          Nhắn Zalo Lâm Tự Động Hóa →
+        </a>
+      </div>
+      <img src="assets/qr-zalo.png" alt="Mã QR Zalo cá nhân Lâm Tự Động Hóa" />
+    </section>
+
+    <footer>
+      <p><strong>Lâm Tự Động Hóa</strong> • Kỹ sư Cơ điện tử Bách Khoa</p>
+      <p>Tài liệu chia sẻ kinh nghiệm cá nhân &amp; kiến thức nền tảng — dùng 100% công cụ AI miễn phí.</p>
+    </footer>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target === this) closeCheckoutModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeCheckoutModal()" aria-label="Đóng">&times;</button>
+      <h3>Nhận Bộ Toolkit AI Kỹ Sư (Full)</h3>
+      <p class="modal-sub">Thực hiện đúng 2 bước dưới đây để nhận trọn bộ PDF + bản bấm Copy + link Nhóm Zalo hỗ trợ.</p>
+
+      <div class="step-divider">Bước 1: Quét QR chuyển khoản 99.000đ</div>
+      <div id="qrArea"></div>
+      <div class="bank-rows" id="bankInfoRows"></div>
+
+      <div class="step-divider">Bước 2: Gửi ảnh biên lai qua Zalo nhận file</div>
+      <a id="zaloConfirmBtn" href="https://zaloapp.com/qr/p/1awxp42ylur41" target="_blank" rel="noopener" class="btn btn-zalo btn-full">
+        Mở Zalo Cá Nhân Gửi Ảnh CK Ngay →
+      </a>
+      <div class="zalo-qr-box">
+        <img src="assets/qr-zalo.png" alt="Mã QR Zalo cá nhân" />
+        <div class="zalo-qr-text">
+          <strong>Quét QR kết bạn Zalo cá nhân</strong>
+          <span>Nếu bạn đang xem trên máy tính, mở Zalo trên điện thoại quét mã bên cạnh rồi gửi ảnh chuyển khoản nhé!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã copy vào bộ nhớ tạm!</div>
+
+  <script>
+    /* =========================================================================
+       KHU VỰC BẠN CHỈ CẦN SỬA 1 LẦN TRƯỚC KHI ĐƯA WEB LÊN MẠNG
+       (Xem file HUONG_DAN_CA_NHAN_HOA_VA_DANG_WEB.md để điền trong 2 phút)
+       ========================================================================= */
+    const SITE_CONFIG = {
+      tiktokUrl: "https://www.tiktok.com/@lamtudonghoa",
+      priceNumber: 99000,
+      priceText: "99.000đ",
+
+      // 1. THÔNG TIN NGÂN HÀNG VIETCOMBANK (Đã gắn sẵn từ mã QR bạn gửi)
+      bankCode: "VCB",
+      bankName: "Vietcombank (PGD Đại La)",
+      accountNumber: "9372787002",
+      accountName: "NGUYEN HOANG LAM",
+      transferNote: "AIKYSU + SDT",
+      fallbackBankQrImg: "assets/qr-vcb.png",
+
+      // 2. ZALO CÁ NHÂN NHẬN ẢNH BILL & GỬI FILE (Đã giải mã trực tiếp từ QR Zalo bạn gửi)
+      zaloUrl: "https://zaloapp.com/qr/p/1awxp42ylur41",
+
+      // 3. DANH SÁCH ĐỒ NGHỀ AFFILIATE (Điền link TikTok Shop hoặc Shopee của bạn)
+      affiliateGear: [
+        {
+          enabled: true,
+          name: "Đồng hồ vạn năng đo kiểm thực tế",
+          desc: "Mẫu đồng hồ mình dùng để đo thông mạch, kiểm tra điện áp và cảm biến trong các video trên kênh.",
+          cta: "Xem giá ưu đãi",
+          url: "https://www.tiktok.com/@lamtudonghoa" // <-- Dán link Affiliate đồng hồ đo của bạn vào đây
+        },
+        {
+          enabled: false, // Đổi thành true khi bạn thêm sản phẩm thứ 2
+          name: "Bộ tua vít điện / đồ nghề kỹ sư cơ bản",
+          desc: "Nhỏ gọn, tiện mang theo kiểm tra tủ điện và sửa thiết bị điện tử.",
+          cta: "Xem trên Shopee",
+          url: "#"
+        }
+      ]
+    };
+
+    const FREE_PROMPTS = [
+      {
+        title: "1. Đọc siêu tốc Manual tiếng Anh 300 trang (không bịa số)",
+        tool: "Khuyên dùng: NotebookLM Free (tải PDF manual lên trước)",
+        text: `Đóng vai kỹ sư Tự động hóa 10 năm kinh nghiệm lắp đặt hiện trường.
+Chỉ dựa vào tài liệu manual tôi vừa tải lên (tuyệt đối không tự bịa mã thông số nếu tài liệu không có).
+Bài toán của tôi với thiết bị [TÊN THIẾT BỊ + MÃ MODEL, vd: Biến tần Mitsubishi FR-D700 / FR-E700 hoặc PLC Siemens S7-1200] là: [MÔ TẢ NGẮN, vd: chạy/dừng động cơ 3 pha 2.2kW bằng công tắc ngoài 2 dây, chỉnh tần số bằng biến trở 10kOhm].
+
+Hãy xuất ra 4 mục ngắn gọn:
+1. Bảng các thông số BẮT BUỘC cài đặt: Mã thông số | Tên tiếng Anh | Giá trị mặc định | Giá trị cần đổi | Ý nghĩa.
+2. Sơ đồ đấu dây chi tiết từng chân điều khiển cần sử dụng cho bài toán trên.
+3. 3 lỗi phổ biến nhất dễ gây báo lỗi hoặc hỏng mạch khi đấu nối/cài đặt.
+4. Ghi rõ số trang/mục tham chiếu trong tài liệu gốc cho từng thông số.`
+      },
+      {
+        title: "2. Tra mã lỗi & Lập Checklist đo kiểm tại hiện trường",
+        tool: "Khuyên dùng: ChatGPT Free hoặc NotebookLM Free",
+        text: `Thiết bị [TÊN THIẾT BỊ + MÃ MODEL] đang báo lỗi [MÃ LỖI / HIỆN TƯỢNG].
+Bối cảnh hiện trường: [MÔ TẢ TẢI & THỜI ĐIỂM BỊ LỖI, vd: băng tải có tải nặng, lỗi xảy ra ngay khi nhấn Start].
+
+Hãy lập Checklist kiểm tra hiện trường theo thứ tự từ NHANH & AN TOÀN NHẤT đến phức tạp hơn:
+- Bước 0: Biện pháp an toàn bắt buộc trước khi thao tác (ngắt nguồn, chờ xả tụ DC bus...).
+- Nhóm 1 (Cơ khí/Tải): Cần kiểm tra gì?
+- Nhóm 2 (Điện/Đấu dây/Cảm biến): Dùng đồng hồ vạn năng đo ở đâu, giá trị bình thường là gì, dấu hiệu hỏng là gì?
+- Nhóm 3 (Thông số cài đặt / Hỏng phần cứng thiết bị).`
+      },
+      {
+        title: "3. Biến ghi chú hiện trường thành Báo cáo kỹ thuật chuẩn chỉnh",
+        tool: "Khuyên dùng: ChatGPT Free hoặc Gemini Free",
+        text: `Đóng vai kỹ sư dự án chuyên nghiệp. Hãy viết lại các ghi chú thô sau buổi đi hiện trường dưới đây thành một [Báo cáo khảo sát kỹ thuật / Báo cáo sự cố] chuẩn chỉnh để gửi [Trưởng phòng / Khách hàng].
+Yêu cầu:
+- Giữ chính xác 100% số liệu, mã thiết bị và sự kiện tôi đưa vào, không tự bịa thêm thông số.
+- Cấu trúc rõ ràng: 1. Tóm tắt tình hình → 2. Hiện trạng & Số liệu đo đạc → 3. Nguyên nhân sơ bộ → 4. Phương án xử lý & Vật tư dự kiến → 5. Kế hoạch bước tiếp theo.
+- Văn phong khách quan, ngắn gọn, dùng bảng biểu nếu có danh sách hạng mục.
+
+Ghi chú thô của tôi:
+[DÁN GHI CHÚ CỦA BẠN VÀO ĐÂY]`
+      },
+      {
+        title: "4. Tạo công thức Excel đối chiếu & kiểm tra tồn kho BOM",
+        tool: "Khuyên dùng: ChatGPT Free hoặc Claude Free",
+        text: `Tôi đang dùng Excel phiên bản [Excel 2019/365].
+File của tôi có 2 sheet:
+- Sheet "BOM": Cột A = Mã vật tư, Cột B = Tên thiết bị, Cột C = Hãng, Cột D = Số lượng.
+- Sheet "BangGia": Cột A = Mã vật tư, Cột B = Đơn giá, Cột C = Tồn kho.
+
+Hãy viết công thức tại cột E và F của sheet "BOM" để:
+1. Tự động lấy Đơn giá theo đúng Mã vật tư (nếu không tìm thấy thì hiển thị "Chưa có giá", không hiện lỗi #N/A).
+2. Tự động kiểm tra nếu Số lượng cần > Tồn kho thì hiển thị "Cần đặt mua thêm: [số thiếu]", ngược lại hiển thị "Đủ hàng".
+Giải thích ngắn gọn cách hoạt động để tôi tự sửa vùng dữ liệu khi bảng dài thêm.`
+      },
+      {
+        title: "5. Lập I/O List & Soi 5 lỗ hổng trước khi viết code PLC",
+        tool: "Khuyên dùng: ChatGPT Free hoặc Claude Free",
+        text: `Đóng vai kỹ sư lập trình PLC công nghiệp. Tôi chuẩn bị viết chương trình điều khiển cho cụm máy sau:
+[MÔ TẢ QUY TRÌNH HOẠT ĐỘNG, NÚT NHẤN, CẢM BIẾN, XI LANH / ĐỘNG CƠ].
+
+Trước khi viết code, hãy giúp tôi xuất ra 3 phần:
+1. Bảng I/O List đề xuất (DI, DO, AI, AO): Ký hiệu | Tên thiết bị | Tiếp điểm khuyến nghị (chỉ rõ nút nào bắt buộc dùng thường đóng NC cho an toàn như E-Stop, Stop, rơ-le nhiệt).
+2. Lưu đồ trạng thái từng bước (Step 0 - Idle, Step 1, Step 2...) nêu rõ điều kiện chuyển bước và hành động.
+3. Liệt kê 5 tình huống lỗi dễ quên bẫy lỗi (kẹt phôi, mất tín hiệu cảm biến, nhấn E-Stop giữa chu trình, mất điện có lại) và cách xử lý an toàn.`
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, btn, defaultLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Đã copy thành công!");
+        if (btn) {
+          btn.textContent = "Đã copy ✓";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+            btn.classList.remove("copied");
+          }, 1800);
+        }
+      });
+    }
+
+    function renderFreePrompts() {
+      const container = document.getElementById("freePromptsContainer");
+      container.innerHTML = "";
+      FREE_PROMPTS.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "prompt-item" + (idx === 0 ? " open" : "");
+        div.innerHTML = `
+          <button class="prompt-trigger" type="button">
+            <div>
+              <span class="prompt-trigger-title">${item.title}</span>
+              <span class="prompt-trigger-sub">${item.tool}</span>
+            </div>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="prompt-body">
+            <div class="prompt-code"></div>
+            <button class="copy-mini" type="button">Copy lệnh này</button>
+          </div>
+        `;
+        div.querySelector(".prompt-code").textContent = item.text;
+        div.querySelector(".prompt-trigger").addEventListener("click", () => {
+          div.classList.toggle("open");
+        });
+        const copyBtn = div.querySelector(".copy-mini");
+        copyBtn.addEventListener("click", () => copyText(item.text, copyBtn, "Copy lệnh này"));
+        container.appendChild(div);
+      });
+    }
+
+    function renderGear() {
+      const container = document.getElementById("gearListContainer");
+      const activeItems = SITE_CONFIG.affiliateGear.filter((g) => g.enabled);
+      if (activeItems.length === 0) {
+        document.getElementById("do-nghe").style.display = "none";
+        return;
+      }
+      container.innerHTML = activeItems
+        .map(
+          (g) => `
+          <div class="gear-card">
+            <div class="gear-info">
+              <h3>${g.name}</h3>
+              <p>${g.desc}</p>
+            </div>
+            <a class="btn btn-outline gear-btn" href="${g.url}" target="_blank" rel="noopener">${g.cta} →</a>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderCheckout() {
+      const qrArea = document.getElementById("qrArea");
+      const bankRows = document.getElementById("bankInfoRows");
+      const zaloBtn = document.getElementById("zaloConfirmBtn");
+      const zaloDirectBtn = document.getElementById("zaloDirectBtn");
+      zaloBtn.href = SITE_CONFIG.zaloUrl;
+      if (zaloDirectBtn) zaloDirectBtn.href = SITE_CONFIG.zaloUrl;
+
+      const dynamicQrUrl = `https://img.vietqr.io/image/${encodeURIComponent(SITE_CONFIG.bankCode)}-${encodeURIComponent(SITE_CONFIG.accountNumber)}-qr_only.png?amount=${SITE_CONFIG.priceNumber}&addInfo=${encodeURIComponent("AIKYSU")}&accountName=${encodeURIComponent(SITE_CONFIG.accountName)}`;
+      qrArea.innerHTML = `
+        <div class="qr-card">
+          <div class="qr-card-head">
+            <span>Vietcombank • VietQR</span>
+            <span class="qr-card-badge">${SITE_CONFIG.priceText}</span>
+          </div>
+          <div class="qr-card-body">
+            <img
+              src="${dynamicQrUrl}"
+              onerror="this.onerror=null;this.src='${SITE_CONFIG.fallbackBankQrImg}';"
+              alt="Mã QR Vietcombank NGUYEN HOANG LAM"
+            />
+            <div class="qr-save-row">
+              <a class="qr-save-link" href="${SITE_CONFIG.fallbackBankQrImg}" download="QR-Vietcombank-NguyenHoangLam.png">Tải ảnh QR về máy</a>
+            </div>
+          </div>
+          <div class="qr-card-foot">
+            <div class="qr-card-name">${SITE_CONFIG.accountName}</div>
+            <div class="qr-card-acct">STK: ${SITE_CONFIG.accountNumber} • PGD Đại La</div>
+          </div>
+        </div>
+      `;
+
+      bankRows.innerHTML = `
+        <div class="bank-row"><span>Ngân hàng</span><strong>${SITE_CONFIG.bankName}</strong></div>
+        <div class="bank-row">
+          <span>Số tài khoản</span>
+          <div><strong>${SITE_CONFIG.accountNumber}</strong><button class="inline-copy" type="button" onclick="copyText('${SITE_CONFIG.accountNumber}')">Copy</button></div>
+        </div>
+        <div class="bank-row"><span>Chủ tài khoản</span><strong>${SITE_CONFIG.accountName}</strong></div>
+        <div class="bank-row">
+          <span>Số tiền</span>
+          <div><strong>${SITE_CONFIG.priceText}</strong><button class="inline-copy" type="button" onclick="copyText('${SITE_CONFIG.priceNumber}')">Copy</button></div>
+        </div>
+        <div class="bank-row">
+          <span>Nội dung CK</span>
+          <div><strong>${SITE_CONFIG.transferNote}</strong><button class="inline-copy" type="button" onclick="copyText('AIKYSU')">Copy</button></div>
+        </div>
+      `;
+    }
+
+    function openCheckoutModal() {
+      document.getElementById("checkoutModal").classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("tiktokLink").href = SITE_CONFIG.tiktokUrl;
+    document.getElementById("displayPrice").textContent = SITE_CONFIG.priceText;
+    renderFreePrompts();
+    renderGear();
+    renderCheckout();
+  </script>
+</body>
+</html>
